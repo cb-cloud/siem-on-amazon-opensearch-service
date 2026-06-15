@@ -22,9 +22,9 @@ helper = CfnResource(
     json_logging=False, log_level='DEBUG', boto_level='CRITICAL',
     sleep_on_delete=3, ssl_verify=None)
 
-VER = '3.12.0'
+VER = '3.16.1'  # cb-cloud: bumped from 3.12.0 to address Inspector CVEs (aiohttp, pg8000, redshift-connector, lxml, pyarrow, jaraco.context). See takuhai-infra-aws issue #14.
 """
-VER='3.12.0'
+VER='3.16.1'
 curl -s https://raw.githubusercontent.com/aws/aws-sdk-pandas/$VER/docs/source/layers.rst \
    | grep '| 3.12' | sort -k2,6 | awk -F'|' '{print $2, $4, $5}' \
    | awk '!colname[$1]++{printf "    \"%s\": \"%s\",\n", $1, $3}'
